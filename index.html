@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeedType - Ultimate Typing Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="light">
+    <div class="container">
+        <header>
+            <h1>SpeedType</h1>
+            <div class="controls">
+                <label for="timeSelect" style="display: block; font-weight: bold; margin-bottom: 4px;">
+                    Select Time Limit:
+                </label>
+                <select id="timeSelect" name="timeSelect" aria-label="Time limit for typing test">
+                    <option value="10">10 sec</option>
+                    <option value="30">30 sec</option>
+                    <option value="60">1 min</option>
+                    <option value="120">2 min</option>
+                    <option value="240">4 min</option>
+                    <option value="300">5 min</option>
+                    <option value="600">10 min</option>
+                </select>
+
+                <div class="stat-card">
+                    <span class="stat-label">Time</span>
+                    <span id="timer" class="stat-value">10</span>s
+                </div>
+                <button id="undoBtn" disabled title="Undo (Ctrl+Z)">↶</button>
+                <button id="redoBtn" disabled title="Redo (Ctrl+Y)">↷</button>
+                <button id="themeToggle" title="Toggle Theme">
+                    <svg id="themeIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <button id="startBtn">Start Test</button>
+            </div>
+        </header>
+        <div class="text-area" id="textArea"></div>
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div class="progress-text">Progress: <span id="progressPercent">0%</span></div>
+            <div class="next-line-preview" id="nextLinePreview"></div>
+            <div class="motivational-quote" id="motivationalQuote"></div>
+        </div>
+        <div class="modal" id="resultModal">
+            <div class="modal-content">
+                <h2>Test Results</h2>
+                <div class="result-stats">
+                    <div class="stat-card">
+                        <span class="stat-label">WPM</span>
+                        <span id="finalWpm" class="stat-value"></span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Accuracy</span>
+                        <span id="finalAccuracy" class="stat-value"></span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Incorrect Words</span>
+                        <span id="finalIncorrectWords" class="stat-value"></span>
+                    </div>
+                </div>
+                <button id="restartBtn">Restart Test</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
